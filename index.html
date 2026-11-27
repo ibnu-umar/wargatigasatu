@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 
 <head>
@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
   <link rel="preload" as="image" href="images/logo/regatu.png">
-  <link rel="stylesheet" href="css/style.css?v=4.0">
+  <link rel="stylesheet" href="css/style.css?v=4.2">
   <link rel="stylesheet" href="css/splash.css">
   <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
@@ -215,7 +215,7 @@
   </div>
 
   <!-- ===== HERO CAROUSEL ===== -->
-  <section class="hero" id="hero">
+  <section class="hero hero-parallax" id="hero">
     <div class="hero-slides">
       <div class="hero-slide active">
         <img src="images/fotodepan/pilrt.png" alt="pemilihan ketua RT">
@@ -224,11 +224,15 @@
       <div class="hero-slide">
         <img src="images/fotodepan/karnaval.png"
           alt="Pasar Tradisional Warga Tiga Satu">
-        <div class="kegiatan karnaval"></div>
+        <div class="kegiatan karnaval hero-overlay"></div>
       </div>
       <div class="hero-slide">
         <img src="images/fotodepan/karnaval1.png" alt="Festival karnaval">
         <div class="hero-overlay"></div>
+      </div>
+      <div class="hero-parallax-orbs" aria-hidden="true">
+        <div class="hero-parallax-orb orb-gold" data-parallax-speed="-0.18"></div>
+        <div class="hero-parallax-orb orb-green" data-parallax-speed="0.14"></div>
       </div>
     </div>
 
@@ -281,12 +285,17 @@
       <button class="hero-dot" aria-label="Slide 2"></button>
       <button class="hero-dot" aria-label="Slide 3"></button>
     </div>
+
+    <button type="button" class="hero-scroll-cue" aria-label="Gulir ke bawah">
+      <span>Jelajahi Portal</span>
+      <i class="fas fa-chevron-down" aria-hidden="true"></i>
+    </button>
   </section>
 
   <!-- ===== KETUA RT ===== -->
   <section class="section KETUA RT glass-ambient-section" id="KETUA RT">
-    <div class="glass-ambient-decor shape-1"></div>
-    <div class="glass-ambient-decor shape-2"></div>
+    <div class="glass-ambient-decor shape-1" data-parallax-speed="-0.22"></div>
+    <div class="glass-ambient-decor shape-2" data-parallax-speed="0.18"></div>
     <div class="container" style="position:relative; z-index:1;">
       <div class="section-title fade-in">
         <h2>KETUA RT</h2>
@@ -294,7 +303,7 @@
       </div>
 
       <div class="kd-wrapper fade-in">
-        <div class="kd-photo">
+        <div class="kd-photo" data-parallax-depth="0.06">
           <img src="images/fotopakrt/pakrtbaru.jpeg"
             alt="Kepala Daerah Warga Tiga Satu" style="aspect-ratio: 3/4; object-fit: cover;">
           <div class="kd-photo-caption">
@@ -308,7 +317,7 @@
         </div>
 
         <!-- Kegiatan Warga Terbaru Cards next to KD photo -->
-        <div style="flex:1;">
+        <div style="flex:1;" data-parallax-depth="-0.04">
           <div style="margin-bottom:20px;">
             <h3 style="font-family:var(--font-primary); font-size:1.3rem; color:var(--text-dark); margin-bottom:4px;">
               Kegiatan Warga Terbaru</h3>
@@ -383,17 +392,45 @@
     </div>
   </section>
 
+  <!-- ===== PARALLAX SHOWCASE BANNER ===== -->
+  <section class="parallax-showcase-section" id="semangat-warga" data-parallax-container>
+    <div class="parallax-bg-wrap" aria-hidden="true">
+      <img src="images/galeri/jalansehat1.jpeg" alt="" class="parallax-bg-img" data-parallax-bg="0.28">
+      <div class="parallax-bg-overlay"></div>
+    </div>
+    <div class="container">
+      <div class="parallax-showcase-inner fade-in">
+        <div class="parallax-showcase-badge">
+          <i class="fas fa-hands-helping" aria-hidden="true"></i>
+          <span>REGATU &bull; RT 03 / RW 01 KRAMAS</span>
+        </div>
+        <h2>Guyub Rukun, Gotong Royong <span>Membangun Lingkungan</span></h2>
+        <p>Dari kerja bakti mingguan, bank pilah sampah, hingga semarak kemerdekaan—seluruh elemen warga bersinergi menciptakan lingkungan yang bersih, aman, sehat, dan harmonis.</p>
+        <div class="parallax-showcase-actions">
+          <a href="kegiatan-warga.html" class="parallax-cta-primary">
+            <i class="fas fa-calendar-check" aria-hidden="true"></i>
+            <span>Lihat Agenda Warga</span>
+          </a>
+          <a href="profil.html" class="parallax-cta-secondary">
+            <i class="fas fa-landmark" aria-hidden="true"></i>
+            <span>Profil Wilayah</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ===== FOTO UNGGULAN KEGIATAN ===== -->
   <section class="section umkm-section glass-ambient-section" id="foto-kegiatan">
-    <div class="glass-ambient-decor shape-2"></div>
-    <div class="glass-ambient-decor shape-3"></div>
+    <div class="glass-ambient-decor shape-2" data-parallax-speed="-0.2"></div>
+    <div class="glass-ambient-decor shape-3" data-parallax-speed="0.16"></div>
     <div class="container" style="position:relative; z-index:1;">
       <div class="section-title fade-in">
         <h2>Foto Unggulan Kegiatan</h2>
         <div class="divider"></div>
       </div>
 
-      <div class="umkm-carousel fade-in">
+      <div class="umkm-carousel fade-in" data-parallax-depth="0.04">
         <div class="umkm-track">
           <div class="umkm-slide">
             <div class="umkm-slide-image">
@@ -467,10 +504,14 @@
   </section>
 
   <!-- ===== STATISTIK ===== -->
-  <section class="statistik-section" id="statistik">
-    <div class="container">
+  <section class="statistik-section" id="statistik" data-parallax-container>
+    <div class="parallax-bg-wrap" aria-hidden="true">
+      <img src="images/fotodepan/pilrt.png" alt="" class="parallax-bg-img" data-parallax-bg="0.22">
+      <div class="parallax-bg-overlay"></div>
+    </div>
+    <div class="container" style="position:relative; z-index:2;">
       <div class="statistik-grid">
-        <div class="statistik-item fade-in">
+        <div class="statistik-item fade-in" data-parallax-depth="0.035">
           <div class="stat-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
@@ -482,7 +523,7 @@
           <div class="stat-number" data-count="300" data-suffix="">0</div>
           <div class="stat-label">Jumlah Penduduk</div>
         </div>
-        <div class="statistik-item fade-in">
+        <div class="statistik-item fade-in" data-parallax-depth="-0.035">
           <div class="stat-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <rect x="3" y="3" width="7" height="7"></rect>
@@ -494,7 +535,7 @@
           <div class="stat-number" data-count="8" data-suffix="">0</div>
           <div class="stat-label">Jumlah Dawis</div>
         </div>
-        <div class="statistik-item fade-in">
+        <div class="statistik-item fade-in" data-parallax-depth="0.035">
           <div class="stat-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
@@ -504,7 +545,7 @@
           <div class="stat-number" data-count="30" data-suffix="">0</div>
           <div class="stat-label">Jumlah KK</div>
         </div>
-        <div class="statistik-item fade-in">
+        <div class="statistik-item fade-in" data-parallax-depth="-0.035">
           <div class="stat-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
@@ -561,6 +602,7 @@
   <script src="js/carousel.js" defer></script>
   <script src="js/tabs.js" defer></script>
   <script src="js/animations.js" defer></script>
+  <script src="js/parallax.js" defer></script>
 </body>
 
 </html>
