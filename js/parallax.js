@@ -22,6 +22,9 @@
     const heroScrollCue = hero ? hero.querySelector('.hero-scroll-cue') : null;
     const heroSearchResults = document.getElementById('heroSearchResults');
 
+    const pageBanner = document.querySelector('.page-banner.page-banner-parallax');
+    const pageBannerContent = pageBanner ? pageBanner.querySelector('.page-banner-content') : null;
+
     const bgLayers = Array.from(document.querySelectorAll('[data-parallax-bg]'));
     const speedLayers = Array.from(document.querySelectorAll('[data-parallax-speed]'));
     const depthLayers = Array.from(document.querySelectorAll('[data-parallax-depth]'));
@@ -29,6 +32,7 @@
 
     if (
       !hero &&
+      !pageBanner &&
       bgLayers.length === 0 &&
       speedLayers.length === 0 &&
       depthLayers.length === 0 &&
@@ -94,6 +98,20 @@
         }
       }
 
+      // 1b. Sub-page Banner Parallax (for Profil, Kegiatan Warga, Informasi, Galeri, Kontak)
+      if (pageBanner && pageBannerContent) {
+        const bannerRect = pageBanner.getBoundingClientRect();
+        if (bannerRect.bottom > -80 && bannerRect.top < vh + 80) {
+          const bannerHeight = pageBanner.offsetHeight || 260;
+          const bannerScroll = clamp(scrollY, 0, bannerHeight * 1.4);
+          const contentSpeed = isMobile ? 0.08 : 0.16;
+          const fadeRatio = clamp(1 - bannerScroll / (bannerHeight * 1.15), 0.25, 1);
+
+          pageBannerContent.style.setProperty('--banner-py', `${(bannerScroll * contentSpeed).toFixed(2)}px`);
+          pageBannerContent.style.setProperty('--banner-opacity', fadeRatio.toFixed(3));
+        }
+      }
+
       // 2. Full-bleed Parallax Window Backgrounds
       bgLayers.forEach((el) => {
         const container = el.closest('[data-parallax-container]') || el.parentElement;
@@ -105,15 +123,17 @@
         const speed = parseFloat(el.dataset.parallaxBg) || 0.25;
         // Normalized viewport progress: -0.5 (below) to +0.5 (above)
         const progress = (vh / 2 - (rect.top + rect.height / 2)) / (vh + rect.height);
-        const maxShift = isMobile ? 48 : 90;
-        const offset = clamp(progress * speed * 320, -maxShift, maxShift);
+        const isBanner = container.classList.contains('page-banner-parallax');
+        const maxShift = isBanner ? (isMobile ? 28 : 48) : (isMobile ? 48 : 90);
+        const multiplier = isBanner ? 380 : 320;
+        const offset = clamp(progress * speed * multiplier, -maxShift, maxShift);
 
         el.style.transform = `translate3d(0, ${offset.toFixed(2)}px, 0)`;
       });
 
       // 3. Ambient Orbs & Speed Layers (uses CSS `translate` via --parallax-y)
       speedLayers.forEach((el) => {
-        const container = el.closest('section') || el.parentElement;
+        const container = el.closest('section, main, header') || el.parentElement;
         if (!container) return;
         const rect = container.getBoundingClientRect();
 
@@ -135,7 +155,7 @@
         }
 
         const rect = el.getBoundingClientRect();
-        if (rect.bottom < -120 || rect.top > vh + 120) return;
+        if ((rect.width === 0 && rect.height === 0) || rect.bottom < -120 || rect.top > vh + 120) return;
 
         const depth = parseFloat(el.dataset.parallaxDepth) || 0.05;
         const progress = (vh / 2 - (rect.top + rect.height / 2)) / vh;
@@ -166,6 +186,13 @@
 
     window.addEventListener('scroll', requestTick, { passive: true });
     window.addEventListener('resize', requestTick, { passive: true });
+
+    // Recalculate when filter tabs change visible cards (e.g. Galeri)
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        requestAnimationFrame(requestTick);
+      });
+    });
 
     // Initial calculation after layout settles
     requestTick();

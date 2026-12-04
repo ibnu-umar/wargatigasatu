@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 
 <head>
@@ -13,7 +13,7 @@
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></noscript>
-  <link rel="stylesheet" href="css/style.css?v=4.0">
+  <link rel="stylesheet" href="css/style.css?v=4.3">
 </head>
 
 <body>
@@ -131,7 +131,15 @@
   </nav>
 
   <!-- ===== PAGE BANNER ===== -->
-  <header class="page-banner">
+  <header class="page-banner page-banner-parallax" data-parallax-container>
+    <div class="parallax-bg-wrap" aria-hidden="true">
+      <img src="images/fotodepan/pilrt.png" alt="" class="parallax-bg-img" data-parallax-bg="0.35">
+      <div class="parallax-bg-overlay page-banner-overlay"></div>
+    </div>
+    <div class="page-banner-orbs" aria-hidden="true">
+      <div class="banner-parallax-orb orb-gold" data-parallax-speed="-0.22"></div>
+      <div class="banner-parallax-orb orb-green" data-parallax-speed="0.18"></div>
+    </div>
     <div class="container">
       <div class="page-banner-content">
         <h1>Profil RT 03 RW 01 Kelurahan Kramas</h1>
@@ -149,9 +157,9 @@
   <!-- ===== MAIN CONTENT ===== -->
   <main class="section glass-ambient-section">
     <!-- Ambient Luminous Mesh Orbs for Glassmorphism Refraction -->
-    <div class="glass-ambient-decor shape-1"></div>
-    <div class="glass-ambient-decor shape-2"></div>
-    <div class="glass-ambient-decor shape-3"></div>
+    <div class="glass-ambient-decor shape-1" data-parallax-speed="-0.22"></div>
+    <div class="glass-ambient-decor shape-2" data-parallax-speed="0.18"></div>
+    <div class="glass-ambient-decor shape-3" data-parallax-speed="-0.14"></div>
 
     <div class="container" style="position:relative; z-index:1;">
 
@@ -160,7 +168,7 @@
         <h3>Pimpinan Lingkungan RT 03 RW 01 Kelurahan Kramas</h3>
         <div
           style="display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap:24px; margin-top:20px;">
-          <div class="leader-card">
+          <div class="leader-card" data-parallax-depth="0.035">
             <img src="images/fotopakrt/pakrtbaru.jpeg"
               alt="Bapak RT 03 RW 01 Kel. Kramas"
               style="width:220px; height:280px; object-fit:cover; border-radius:var(--radius-md); border:4px solid #fff; box-shadow:var(--shadow-md); flex-shrink:0;">
@@ -177,7 +185,7 @@
             </div>
           </div>
 
-          <div class="leader-card">
+          <div class="leader-card" data-parallax-depth="-0.035">
             <img src="images/galeri/jalansehat2.jpeg"
               alt="Ibu RW 01 Kel. Kramas"
               style="width:220px; height:280px; object-fit:cover; border-radius:var(--radius-md); border:4px solid #fff; box-shadow:var(--shadow-md); flex-shrink:0;">
@@ -198,7 +206,7 @@
       </section>
 
       <!-- Visi & Misi -->
-      <section class="glass-card content-card" id="visi-misi">
+      <section class="glass-card content-card" id="visi-misi" data-parallax-depth="0.025">
         <h3>Visi &amp; Misi Daerah</h3>
         <div style="margin-bottom:24px;">
           <h4 style="font-family:var(--font-primary); color:var(--text-dark); font-size:1.1rem; margin-bottom:8px;">
@@ -252,7 +260,7 @@
 
       <!-- Sejarah & Lambang -->
       <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap:30px;">
-        <section class="glass-card content-card" id="sejarah">
+        <section class="glass-card content-card" id="sejarah" data-parallax-depth="0.04">
           <h3>Sejarah Singkat</h3>
           <p style="line-height:1.7; color:var(--text-body); font-size:0.95rem;">
             Meskipun catatan sejarah resmi mengenai asal-usul penamaan "Kramas" belum terdokumentasikan secara luas
@@ -269,7 +277,7 @@
           </p>
         </section>
 
-        <section class="glass-card content-card" id="lambang">
+        <section class="glass-card content-card" id="lambang" data-parallax-depth="-0.04">
           <h3>Makna Lambang REGATU</h3>
           <div style="display:flex; gap:20px; align-items:center; margin-top:10px;">
             <img src="images/logo/regatu.png" alt="Lambang REGATU"
@@ -331,6 +339,7 @@
   <script src="js/search-data.js" defer></script>
   <script src="js/search.js" defer></script>
   <script src="js/animations.js" defer></script>
+  <script src="js/parallax.js" defer></script>
 </body>
 
 </html>

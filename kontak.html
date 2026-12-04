@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 
 <head>
@@ -13,7 +13,7 @@
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></noscript>
-  <link rel="stylesheet" href="css/style.css?v=4.0">
+  <link rel="stylesheet" href="css/style.css?v=4.3">
 </head>
 
 <body>
@@ -132,7 +132,15 @@
   </nav>
 
   <!-- ===== PAGE BANNER ===== -->
-  <header class="page-banner">
+  <header class="page-banner page-banner-parallax" data-parallax-container>
+    <div class="parallax-bg-wrap" aria-hidden="true">
+      <img src="images/galeri/jalansehat1.jpeg" alt="" class="parallax-bg-img" data-parallax-bg="0.35">
+      <div class="parallax-bg-overlay page-banner-overlay"></div>
+    </div>
+    <div class="page-banner-orbs" aria-hidden="true">
+      <div class="banner-parallax-orb orb-gold" data-parallax-speed="-0.22"></div>
+      <div class="banner-parallax-orb orb-green" data-parallax-speed="0.18"></div>
+    </div>
     <div class="container">
       <div class="page-banner-content">
         <h1>Kontak &amp; Pengaduan Warga</h1>
@@ -150,16 +158,16 @@
   <!-- ===== MAIN CONTENT ===== -->
   <main class="section glass-ambient-section">
     <!-- Ambient Luminous Mesh Orbs for Glassmorphism Refraction -->
-    <div class="glass-ambient-decor shape-1"></div>
-    <div class="glass-ambient-decor shape-2"></div>
-    <div class="glass-ambient-decor shape-3"></div>
+    <div class="glass-ambient-decor shape-1" data-parallax-speed="-0.22"></div>
+    <div class="glass-ambient-decor shape-2" data-parallax-speed="0.18"></div>
+    <div class="glass-ambient-decor shape-3" data-parallax-speed="-0.14"></div>
 
     <div class="container" style="position:relative; z-index:1;">
 
       <!-- Grid Kontak Info Cards (Glassmorphism) -->
       <div
         style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:22px; margin-bottom:40px;">
-        <div class="glass-card kontak-card">
+        <div class="glass-card kontak-card" data-parallax-depth="0.03">
           <div class="glass-icon-box glass-icon-gold">
             <i class="fas fa-map-marker-alt"></i>
           </div>
@@ -167,7 +175,7 @@
           <p>Jl. Mulawarman V No.8A, Kramas, Kecamatan Tembalang, Kota Semarang</p>
         </div>
 
-        <div class="glass-card kontak-card">
+        <div class="glass-card kontak-card" data-parallax-depth="-0.03">
           <div class="glass-icon-box glass-icon-pink">
             <i class="fab fa-instagram"></i>
           </div>
@@ -178,7 +186,7 @@
           </p>
         </div>
 
-        <div class="glass-card kontak-card">
+        <div class="glass-card kontak-card" data-parallax-depth="0.03">
           <div class="glass-icon-box glass-icon-blue">
             <i class="fas fa-envelope"></i>
           </div>
@@ -186,7 +194,7 @@
           <p>info dan pengaduan wargatigasatu@gmail.com</p>
         </div>
 
-        <div class="glass-card kontak-card">
+        <div class="glass-card kontak-card" data-parallax-depth="-0.03">
           <div class="glass-icon-box glass-icon-green">
             <i class="fas fa-clock"></i>
           </div>
@@ -197,7 +205,7 @@
 
       <!-- FAQ & Peta (Glassmorphism Cards) -->
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:30px;">
-        <section class="glass-card content-card"
+        <section class="glass-card content-card" data-parallax-depth="0.035"
           style="display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:36px 28px;">
           <!-- Icon WhatsApp -->
           <div
@@ -228,7 +236,7 @@
           </p>
         </section>
 
-        <section class="glass-card content-card" style="padding:32px 28px;">
+        <section class="glass-card content-card" style="padding:32px 28px;" data-parallax-depth="-0.035">
           <h3 style="margin-bottom:16px;">Lokasi Kantor RT 03/RW 01 Kelurahan Kramas</h3>
           <div style="border-radius:var(--radius-md); overflow:hidden; border:1px solid rgba(255,255,255,0.7); box-shadow:0 8px 20px rgba(15,23,42,0.06);">
             <iframe
@@ -290,6 +298,7 @@
   <script src="js/search-data.js" defer></script>
   <script src="js/search.js" defer></script>
   <script src="js/animations.js" defer></script>
+  <script src="js/parallax.js" defer></script>
 </body>
 
 </html>

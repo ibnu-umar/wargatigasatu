@@ -13,7 +13,7 @@
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></noscript>
-  <link rel="stylesheet" href="css/style.css?v=4.0">
+  <link rel="stylesheet" href="css/style.css?v=4.3">
 </head>
 
 <body>
@@ -131,7 +131,15 @@
   </nav>
 
   <!-- ===== PAGE BANNER ===== -->
-  <header class="page-banner">
+  <header class="page-banner page-banner-parallax" data-parallax-container>
+    <div class="parallax-bg-wrap" aria-hidden="true">
+      <img src="images/berita/28desember2025.jpeg" alt="" class="parallax-bg-img" data-parallax-bg="0.35">
+      <div class="parallax-bg-overlay page-banner-overlay"></div>
+    </div>
+    <div class="page-banner-orbs" aria-hidden="true">
+      <div class="banner-parallax-orb orb-gold" data-parallax-speed="-0.22"></div>
+      <div class="banner-parallax-orb orb-green" data-parallax-speed="0.18"></div>
+    </div>
     <div class="container">
       <div class="page-banner-content">
         <h1>Pusat Informasi Publik</h1>
@@ -148,9 +156,9 @@
   <!-- ===== MAIN CONTENT ===== -->
   <main class="section glass-ambient-section">
     <!-- Ambient Luminous Mesh Orbs for Glassmorphism Refraction -->
-    <div class="glass-ambient-decor shape-1"></div>
-    <div class="glass-ambient-decor shape-2"></div>
-    <div class="glass-ambient-decor shape-3"></div>
+    <div class="glass-ambient-decor shape-1" data-parallax-speed="-0.22"></div>
+    <div class="glass-ambient-decor shape-2" data-parallax-speed="0.18"></div>
+    <div class="glass-ambient-decor shape-3" data-parallax-speed="-0.14"></div>
 
     <div class="container" style="position:relative; z-index:1;">
 
@@ -391,7 +399,7 @@
       <section class="glass-card content-card" id="pengumuman">
         <h3>Pengumuman Resmi</h3>
         <div style="display:grid; gap:16px; margin-top:20px;">
-          <div class="pengumuman-item">
+          <div class="pengumuman-item" data-parallax-depth="0.02">
             <div>
               <span style="font-size:0.8rem; color:var(--text-light);"><i class="far fa-calendar-alt"></i> 1 Januari
                 2027</span>
@@ -401,7 +409,7 @@
             </div>
           </div>
 
-          <div class="pengumuman-item" style="border-left-color:var(--primary);">
+          <div class="pengumuman-item" style="border-left-color:var(--primary);" data-parallax-depth="-0.02">
             <div>
               <span style="font-size:0.8rem; color:var(--text-light);"><i class="far fa-calendar-alt"></i> 2 Januari
                 2027</span>
@@ -411,7 +419,7 @@
             </div>
           </div>
 
-          <div class="pengumuman-item">
+          <div class="pengumuman-item" data-parallax-depth="0.02">
             <div>
               <span style="font-size:0.8rem; color:var(--text-light);"><i class="far fa-calendar-alt"></i> 3 Januari
                 2027</span>
@@ -467,6 +475,7 @@
   <script src="js/search-data.js" defer></script>
   <script src="js/search.js" defer></script>
   <script src="js/animations.js" defer></script>
+  <script src="js/parallax.js" defer></script>
 </body>
 
 </html>

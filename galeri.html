@@ -13,7 +13,7 @@
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></noscript>
-  <link rel="stylesheet" href="css/style.css?v=4.1">
+  <link rel="stylesheet" href="css/style.css?v=4.3">
 </head>
 
 <body>
@@ -132,7 +132,15 @@
   </nav>
 
   <!-- ===== PAGE BANNER ===== -->
-  <header class="page-banner">
+  <header class="page-banner page-banner-parallax" data-parallax-container>
+    <div class="parallax-bg-wrap" aria-hidden="true">
+      <img src="images/fotodepan/karnaval.png" alt="" class="parallax-bg-img" data-parallax-bg="0.35">
+      <div class="parallax-bg-overlay page-banner-overlay"></div>
+    </div>
+    <div class="page-banner-orbs" aria-hidden="true">
+      <div class="banner-parallax-orb orb-gold" data-parallax-speed="-0.22"></div>
+      <div class="banner-parallax-orb orb-green" data-parallax-speed="0.18"></div>
+    </div>
     <div class="container">
       <div class="page-banner-content">
         <h1>Galeri Dokumentasi</h1>
@@ -151,9 +159,9 @@
   <!-- ===== MAIN CONTENT ===== -->
   <main class="section glass-ambient-section">
     <!-- Ambient Luminous Mesh Orbs for Glassmorphism Refraction -->
-    <div class="glass-ambient-decor shape-1"></div>
-    <div class="glass-ambient-decor shape-2"></div>
-    <div class="glass-ambient-decor shape-3"></div>
+    <div class="glass-ambient-decor shape-1" data-parallax-speed="-0.22"></div>
+    <div class="glass-ambient-decor shape-2" data-parallax-speed="0.18"></div>
+    <div class="glass-ambient-decor shape-3" data-parallax-speed="-0.14"></div>
 
     <div class="container" style="position:relative; z-index:1;">
 
@@ -579,7 +587,7 @@
 
         <div class="video-grid">
           <!-- Video Card 1: jalan sehat RT 03 Kramas -->
-          <div class="video-card" data-video-src="images/videodokumenter/video1.mp4"
+          <div class="video-card" data-parallax-depth="0.025" data-video-src="images/videodokumenter/video1.mp4"
             data-video-title="jalan sehat RT 03 Kramas" data-video-meta="Durasi: 0:23 • Dokumentasi Warga RT 03">
             <div class="video-thumb">
               <img src="images/videodokumenter/tb1.jpeg"
@@ -612,7 +620,7 @@
           </div>
 
           <!-- Video Card 2: Serah terima plang RT -->
-          <div class="video-card" data-video-src="images/videodokumenter/video2.mp4"
+          <div class="video-card" data-parallax-depth="-0.025" data-video-src="images/videodokumenter/video2.mp4"
             data-video-title="Serah terima plang RT" data-video-meta="Durasi: 04:15 • Warga RT 03">
             <div class="video-thumb">
               <img src="images/videodokumenter/tb2.jpeg"
@@ -645,7 +653,7 @@
           </div>
 
           <!-- Video Card 3: karnaval dan pawai -->
-          <div class="video-card" data-video-src="images/videodokumenter/video3.mp4"
+          <div class="video-card" data-parallax-depth="0.025" data-video-src="images/videodokumenter/video3.mp4"
             data-video-title="karnaval dan pawai RT 03" data-video-meta="Durasi: 03:22 • Warga RT 03">
             <div class="video-thumb">
               <img src="images/videodokumenter/tb3.jpeg"
@@ -679,7 +687,7 @@
           </div>
 
           <!-- Video Card 4: pemilihan ketua RT masa jabatan 2026-2031 -->
-          <div class="video-card" data-video-src="images/videodokumenter/video4.mp4"
+          <div class="video-card" data-parallax-depth="-0.025" data-video-src="images/videodokumenter/video4.mp4"
             data-video-title="Pemilihan ketua RT masa jabatan 2026-2031" data-video-meta="Durasi: 02:28 • Warga RT 03">
             <div class="video-thumb">
               <img src="images/videodokumenter/tb4.jpeg"
@@ -712,7 +720,7 @@
           </div>
 
           <!-- Video Card 5: Flashmob, jalan sehat, sarapan bersama, final lomba, pembagian doorprize -->
-          <div class="video-card" data-video-src="images/videodokumenter/video5.mp4"
+          <div class="video-card" data-parallax-depth="0.025" data-video-src="images/videodokumenter/video5.mp4"
             data-video-title="Flashmob, jalan sehat, sarapan bersama, final lomba, pembagian doorprize"
             data-video-meta="Durasi: 03:30 • Pengurus Dawis RT 03">
             <div class="video-thumb">
@@ -748,7 +756,7 @@
           </div>
 
           <!-- Video Card 6: Kerja Bakti -->
-          <div class="video-card"
+          <div class="video-card" data-parallax-depth="-0.025"
             data-video-src="images/videodokumenter/video66.mp4"
             data-video-title="Kerja bakti RT 03 Kramas" data-video-meta="Durasi: 01:08 • Tim Dokumentasi Warga">
             <div class="video-thumb">
@@ -868,6 +876,7 @@
   <script src="js/gallery.js?v=4.1" defer></script>
   <script src="js/video.js?v=4.1" defer></script>
   <script src="js/animations.js" defer></script>
+  <script src="js/parallax.js" defer></script>
 </body>
 
 </html>
