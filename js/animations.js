@@ -4,11 +4,17 @@ function initScrollToTop() {
   if (!btn) return;
 
   let rafPending = false;
+  let lastVisible = null;
+
   window.addEventListener('scroll', () => {
     if (!rafPending) {
       rafPending = true;
       requestAnimationFrame(() => {
-        btn.classList.toggle('visible', window.pageYOffset > 400);
+        const isVisible = (window.pageYOffset || document.documentElement.scrollTop || 0) > 400;
+        if (isVisible !== lastVisible) {
+          lastVisible = isVisible;
+          btn.classList.toggle('visible', isVisible);
+        }
         rafPending = false;
       });
     }

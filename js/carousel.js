@@ -25,7 +25,10 @@ function initHeroCarousel() {
   }
 
   function startAutoPlay() {
-    autoPlayInterval = setInterval(nextSlide, 5000);
+    if (autoPlayInterval) clearInterval(autoPlayInterval);
+    autoPlayInterval = setInterval(() => {
+      if (!document.hidden) nextSlide();
+    }, 5000);
   }
 
   function stopAutoPlay() {
@@ -65,7 +68,9 @@ function initUMKMCarousel() {
   if (nextBtn) nextBtn.addEventListener('click', () => goTo(currentIndex + 1));
 
   // Auto slide
-  setInterval(() => goTo(currentIndex + 1), 7000);
+  setInterval(() => {
+    if (!document.hidden) goTo(currentIndex + 1);
+  }, 7000);
 }
 
 // Auto-init

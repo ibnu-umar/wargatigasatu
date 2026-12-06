@@ -5,20 +5,25 @@ function initStickyNavbar() {
   if (!navbar) return;
 
   let rafPending = false;
+  let lastScrolled = null;
+  let maxScroll = Math.max(1, document.documentElement.scrollHeight - document.documentElement.clientHeight);
+
+  const recalcMaxScroll = () => {
+    maxScroll = Math.max(1, document.documentElement.scrollHeight - document.documentElement.clientHeight);
+  };
 
   const updateScroll = () => {
-    const currentScroll = window.pageYOffset || document.documentElement.scrollTop;
-    const winHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const currentScroll = window.pageYOffset || document.documentElement.scrollTop || 0;
+    const isScrolled = currentScroll > 20;
 
-    if (currentScroll > 20) {
-      navbar.classList.add('scrolled');
-    } else {
-      navbar.classList.remove('scrolled');
+    if (isScrolled !== lastScrolled) {
+      lastScrolled = isScrolled;
+      navbar.classList.toggle('scrolled', isScrolled);
     }
 
-    if (progressBar && winHeight > 0) {
-      const progressPercent = Math.min(100, Math.max(0, (currentScroll / winHeight) * 100));
-      progressBar.style.width = progressPercent + '%';
+    if (progressBar) {
+      const ratio = Math.min(1, Math.max(0, currentScroll / maxScroll));
+      progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
     }
 
     rafPending = false;
@@ -33,6 +38,22 @@ function initStickyNavbar() {
   };
 
   window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', () => {
+    recalcMaxScroll();
+    onScroll();
+  }, { passive: true });
+  window.addEventListener('load', () => {
+    recalcMaxScroll();
+    updateScroll();
+  }, { once: true });
+
+  if (typeof ResizeObserver !== 'undefined') {
+    const ro = new ResizeObserver(() => {
+      recalcMaxScroll();
+    });
+    ro.observe(document.body);
+  }
+
   updateScroll();
 }
 
